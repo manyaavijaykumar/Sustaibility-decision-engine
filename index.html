@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainability Decision Engine</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: Arial, sans-serif; background-color: #f4f7f9; margin: 20px; }
+h1 { text-align: center; color: #2a9d8f; }
+.container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+.input-group { margin-bottom: 15px; }
+label { display:block; font-weight:bold; margin-bottom:5px; }
+select { width: 100%; padding: 8px; border-radius:5px; border:1px solid #ccc; }
+button { background-color: #2a9d8f; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; margin-top:10px;}
+button:hover { background-color: #21867a; }
+#output { margin-top:20px; }
+#recommendation { margin-top:10px; }
+.emoji { font-size:1.5em; margin-left:10px; }
+.progress-container { background-color: #e0e0e0; border-radius: 10px; overflow: hidden; margin-top: 10px; }
+.progress-bar { height: 20px; width: 0%; text-align: center; color: white; line-height: 20px; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Sustainability Decision Engine</h1>
+<div class="container">
+    <form id="sustainForm">
+        <div class="input-group">
+            <label>Recycling Practices</label>
+            <select id="recycling">
+                <option value="0">Never</option>
+                <option value="25">Rarely</option>
+                <option value="50">Sometimes</option>
+                <option value="75">Mostly</option>
+                <option value="100">Always</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Transport Mode</label>
+            <select id="transport">
+                <option value="0">Mostly Car</option>
+                <option value="25">Car + Bus</option>
+                <option value="50">Bus + Bike</option>
+                <option value="75">Mostly Bike</option>
+                <option value="100">Walk / Cycle Only</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Diet</label>
+            <select id="diet">
+                <option value="0">Mostly Non-Veg</option>
+                <option value="25">Mixed</option>
+                <option value="50">Mostly Veg</option>
+                <option value="75">Vegetarian</option>
+                <option value="100">Plant-Based</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Water Usage</label>
+            <select id="water">
+                <option value="0">Very High (>200L/day)</option>
+                <option value="25">High (150-200L)</option>
+                <option value="50">Moderate (100-150L)</option>
+                <option value="75">Low (50-100L)</option>
+                <option value="100">Very Low (<50L)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Waste Production</label>
+            <select id="waste">
+                <option value="0">Very High (>10kg/week)</option>
+                <option value="25">High (7-10kg)</option>
+                <option value="50">Moderate (4-7kg)</option>
+                <option value="75">Low (1-4kg)</option>
+                <option value="100">Very Low (<1kg)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Consumption (Purchases)</label>
+            <select id="consumption">
+                <option value="0">Very High</option>
+                <option value="25">High</option>
+                <option value="50">Moderate</option>
+                <option value="75">Low</option>
+                <option value="100">Minimal</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Community Involvement</label>
+            <select id="community">
+                <option value="0">Never</option>
+                <option value="25">Rarely</option>
+                <option value="50">Sometimes</option>
+                <option value="75">Mostly</option>
+                <option value="100">Always</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Green Products Usage</label>
+            <select id="greenProducts">
+                <option value="0">None</option>
+                <option value="25">Few</option>
+                <option value="50">Some</option>
+                <option value="75">Most</option>
+                <option value="100">All</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Home Energy Saving Actions</label>
+            <select id="homeEnergy">
+                <option value="0">None</option>
+                <option value="25">Few</option>
+                <option value="50">Some</option>
+                <option value="75">Most</option>
+                <option value="100">All</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Eco-friendly Habits</label>
+            <select id="ecoHabits">
+                <option value="0">None</option>
+                <option value="25">Few</option>
+                <option value="50">Some</option>
+                <option value="75">Most</option>
+                <option value="100">All</option>
+            </select>
+        </div>
+
+        <button type="button" onclick="calculateScore()">Calculate Sustainability</button>
+    </form>
+
+    <div id="output">
+        <h2>Sustainability Score: <span id="score">0</span>% <span class="emoji" id="emoji"></span></h2>
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <h3>Decision:</h3>
+        <p id="decision"></p>
+        <h3>Suggestions to Improve:</h3>
+        <ul id="recommendation"></ul>
+        <h3>Potential Score if Actions Followed: <span id="improvedScore">0</span>%</h3>
+    </div>
+
+    <canvas id="chart" width="400" height="200"></canvas>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
